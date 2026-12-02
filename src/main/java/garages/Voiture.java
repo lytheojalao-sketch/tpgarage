@@ -30,6 +30,9 @@ public class Voiture {
 	 */
 	public void entreAuGarage(Garage g) throws IllegalStateException {
 		// Et si la voiture est déjà dans un garage ?
+		if (estDansUnGarage()) {
+			throw new IllegalStateException("La voiture est déjà dans un garage");
+		}
 
 		Stationnement s = new Stationnement(this, g);
 		myStationnements.add(s);
@@ -42,7 +45,11 @@ public class Voiture {
 	 * @throws IllegalStateException si la voiture n'est pas dans un garage
 	 */
 	public void sortDuGarage() throws IllegalStateException {
-		throw new UnsupportedOperationException("Pas encore implémenté");
+		if (!estDansUnGarage()) {
+			throw new IllegalStateException("La voiture n'est pas dans un garage");
+		}
+		myStationnements.get(myStationnements.size() - 1).terminer();
+		
 		// TODO: Implémenter cette méthode
 		// Trouver le dernier stationnement de la voiture
 		// Terminer ce stationnement
@@ -54,8 +61,12 @@ public class Voiture {
 	 * @return l'ensemble des garages visités par cette voiture
 	 */
 	public Set<Garage> garagesVisites() {
-		// TODO: Implémenter cette méthode
-		throw new UnsupportedOperationException("Pas encore implémenté");
+		Set<Garage> garagevisite = new HashSet<>() ;
+		for (Stationnement s : myStationnements) {
+			garagevisite.add(s.getGarageVisite());
+		} return garagevisite;
+		
+		
 	}
 
 	/**
@@ -65,9 +76,19 @@ public class Voiture {
 	 */
 	public boolean estDansUnGarage() {
 		// TODO: Implémenter cette méthode
-		throw new UnsupportedOperationException("Pas encore implémenté");
+		if (myStationnements.isEmpty()) {
+			return false;
+		}
+		if(myStationnements.get(myStationnements.size() - 1).estEnCours()){
+
+				return true;
+			}
+			return false;
+		}
+		
+		
 		// Vrai si il y a des stationnements et le dernier stationnement est en cours
-	}
+	
 
 	/**
 	 * Pour chaque garage visité, imprime le nom de ce garage suivi de la liste des
@@ -89,9 +110,19 @@ public class Voiture {
 
 	public void imprimeStationnements(PrintStream out) {
 		// TODO: Implémenter cette méthode
-		throw new UnsupportedOperationException("Pas encore implémenté");
+		for (Garage g : this.garagesVisites()) {
+			out.println(g.toString() + ":");
+			for (Stationnement s : myStationnements) {
+				if (s.getGarageVisite().equals(g)) {
+					out.println("\t" + s.toString());
+				}
+			}
+		}
+	}
+}
+		
 		// Utiliser les méthodes toString() de Garage et Stationnement
 
-	}
+	
 
-}
+
